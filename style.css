@@ -1,0 +1,177 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    color: #f39c12;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px;
+    background: #f4f4f4;
+}
+
+.hero button {
+    padding: 10px 20px;
+    background: #f39c12;
+    border: none;
+    cursor: pointer;
+}
+
+.cars {
+    padding: 40px;
+    text-align: center;
+}
+
+.car-card {
+    display: inline-block;
+    width: 300px;
+    margin: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.car-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.car-card button {
+    padding: 8px 15px;
+    background: #111;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.contact {
+    padding: 40px;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+.contact input, .contact textarea {
+    display: block;
+    width: 300px;
+    margin: 10px auto;
+    padding: 8px;
+}
+
+.contact button {
+    padding: 10px 20px;
+    background: #f39c12;
+    border: none;
+    cursor: pointer;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+@media(max-width:768px){
+    .car-card {
+        width: 90%;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+}
+
+    .car-card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        overflow: hidden;
+        background: white;
+        text-align: center;
+        padding-bottom: 15px;
+    }
+    .car-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .btn-details {
+        background: #ff9800;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .btn-details:hover {
+        background: #e68a00;
+    }
+    .modal {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  margin: 100px auto;
+  width: 300px;
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.car-card {
+    transition: 0.3s;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.car-card:hover {
+    transform: scale(1.05);
+}
+
+button {
+    background: #ff9800;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+}
