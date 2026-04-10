@@ -1,205 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
+<!-- <!DOCTYPE html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Alto Car Showroom</title>
-    <link rel="stylesheet" href="style.css">
-     
+<title>Computer Shop</title>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body><nav style="background: #1a1a1a; padding: 15px; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center;">
-    <img src="images (2).jpg" alt="Logo" style="height: 45px; border-radius: 5px;">
-    
-    <h2 style="color: white; margin: 0;">Muneer Ameen <span style="color: #ff9800;">Alto Showroom</span></h2>
-    
-    <div>
-        <a href="#home" style="color: white; margin-left: 20px; text-decoration: none;">Home</a>
-        <a href="#cars" style="color: white; margin-left: 20px; text-decoration: none;">Cars</a>
-        <a href="#contact" style="color: white; margin-left: 20px; text-decoration: none;">Contact</a>
-        <input type="text" id="search" onkeyup="searchCars()" placeholder="Search car...">
-<button onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 
-    <button onclick="loginUser()">Login</button>
-    <button onclick="closeLogin()">Close</button>
+<body>
+
+<header>
+  <h1>My Computer Shop</h1>
+</header>
+
+<nav>
+  <button onclick="showAll()">All Products</button>
+  <button onclick="showLaptops()">Laptops</button>
+  <button onclick="showAccessories()">Accessories</button>
 </nav>
 
-<section id="home" class="hero">
-    <h2>Welcome to Muneer Ameen Alto Showroom</h2>
-    <p>Best Prices | Best Quality | Easy Installments</p>
-    <button onclick="showAlert()">Book Now</button>
-</section>
-<!-- CART MODAL -->
-<div id="cartModal" class="modal">
-  <div class="modal-content">
-    <h2>Your Cart</h2>
-    <div id="cartItems"></div>
-    <h3 id="total"></h3>
-    <button onclick="checkout()">Checkout</button>
-    <button onclick="closeCart()">Close</button>
+<section id="products">
+
+  <div class="item laptop">
+    <h3>Gaming Laptop</h3>
+    <p>Price: $1200</p>
+    <button onclick="buy('Gaming Laptop')">Buy</button>
   </div>
-</div>
 
-<section id="cars" class="cars">
-    <h2>Available Models</h2>
-
-    <div class="car-card">
-        <img src="download (1).jfif" alt="Alto VXR">
-        <h3>Alto VXR</h3>
-        <p>Price: Rs. 3,300,000</p>
-        <button onclick="showDetails('VXR')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-        <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-
-    <div class="car-card">
-        <img src="download (2).jfif" alt="Alto VXL">
-        <h3>Alto VXL</h3>
-        <p>Price: Rs. 2,600,000</p>
-        <button onclick="showDetails('VXL')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-        <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="download (3).jfif" alt="Alto VXR">
-        <h3>Alto VXR</h3>
-        <p>Price: Rs. 3,000,000</p>
-        <button onclick="showDetails('VXR')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-        <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="download (4).jfif" alt="Alto VXL">
-        <h3>Alto VXL</h3>
-        <p>Price: Rs. 3,600,000</p>
-        <button onclick="showDetails('VXL')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-        <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="images.jfif" alt="Alto VXR">
-        <h3>Alto VXR</h3>
-        <p>Price: Rs. 2,300,000</p>
-        <button onclick="showDetails('VXR')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button><button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="images (1).jfif" alt="Alto VXL">
-        <h3>Alto VXL</h3>
-        <p>Price: Rs. 2,600,000</p>
-        <button onclick="showDetails('VXL')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-        <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="download (5).jfif" alt="Alto VXR">
-        <h3>Alto VXR</h3>
-        <p>Price: Rs. 2,300,000</p>
-        <button onclick="showDetails('VXR')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-        <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="download (6).jfif" alt="Alto VXL">
-        <h3>Alto VXL</h3>
-        <p>Price: Rs. 2,600,000</p>
-        <button onclick="showDetails('VXL')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-        <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="download (7).jfif" alt="Alto VXR">
-        <h3>Alto VXR</h3>
-        <p>Price: Rs. 2,300,000</p>
-        <button onclick="showDetails('VXR')">View Details</button>
-        <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-        <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="download (8).jfif" alt="Alto VXL">
-        <h3>Alto VXL</h3>
-        <p>Price: Rs. 2,600,000</p>
-        <button onclick="showDetails('VXL')">View Details</button>
-          <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-          <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>  
-
-    </div>
-
-    <div class="car-card">
-        <img src="images (2).jfif" alt="Alto VXR">
-        <h3>Alto VXR</h3>
-        <p>Price: Rs. 2,300,000</p>
-        <button onclick="showDetails('VXR')">View Details</button>
-          <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-          <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-    <div class="car-card">
-        <img src="images (3).jfif" alt="Alto VXL">
-        <h3>Alto VXL</h3>
-        <p>Price: Rs. 2,600,000</p>
-        <button onclick="showDetails('VXL')">View Details</button>
-          <button onclick="addToCart('Alto VXR', 3300000)">Add to Cart</button>
-          <button onclick="orderOnWhatsApp('Alto VXR', 3300000)">Order on WhatsApp</button>
-    </div>
-    </div>
-
-</section>
-<section class="sell-car">
-    <h2>Sell Your Car</h2>
-
-    <input type="text" id="carName" placeholder="Car Name"><br><br>
-    <input type="number" id="carPrice" placeholder="Price"><br><br>
-    <input type="text" id="carPhone" placeholder="Your WhatsApp Number"><br><br>
-    <input type="file" id="carImage"><br><br>
-
-    <button onclick="addCar()">Post Ad</button>
-</section>
-
-<section id="contact" class="contact">
-    <h2>Contact Us</h2>
-    <form onsubmit="return submitForm()">
-        <input type="text" id="name" placeholder="Your Name" required>
-        <input type="email" id="email" placeholder="Your Email" required>
-        <textarea placeholder="Your Message"></textarea>
-        <button type="submit">Send Message</button>
-    </form>
-</section>
-
-<footer>
-    <p>© 2026 Alto Showroom | All Rights Reserved</p>
-</footer>
+  <div class="item laptop">
+    <h3>Office Laptop</h3>
+    <p>Price: $700</p>
+    <button onclick="buy('Office Laptop')">Buy</button>
+  </div> -->]
 
 
-<div id="loginModal" class="modal">
-  <div class="modal-content">
-    <h2>Login</h2>
 
-    <input type="text" id="user" placeholder="Username"><br><br>
-    <input type="password" id="pass" placeholder="Password"><br><br>
 
+<!-- 
+  <div class="item accessory">
+    <h3>Wireless Mouse</h3>
+    <p>Price: $25</p>
+    <button onclick="buy('Wireless Mouse')">Buy</button>
   </div>
-</div>
-  <script src="app.js" ></script>
-  <script src="firebase.js"></script>
-  <script src="login .js"></script>
- 
+
+  <div class="item accessory">
+    <h3>Keyboard</h3>
+    <p>Price: $40</p>
+    <button onclick="buy('Keyboard')">Buy</button>
+  </div>
+
+</section>
+
+<p id="message"></p>
+
+<script src="app.js"></script>
+
 </body>
+</html> -->
 
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>My App</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<h1>To-Do App</h1>
+
+<input type="text" id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script src="app.js"></script>
+
+</body>
 </html>
+
